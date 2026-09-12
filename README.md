@@ -2,7 +2,7 @@
 
 Research materials for **Does Missingness Structure Improve Screening of Short-Duration Precipitation Maxima?** Author: David Johnson, djohnson@coaps.fsu.edu.
 
-The study compares five fixed missingness scores at equal numbers of retained calendars. It uses a fixed May–October season and evaluates rolling 30-, 60-, and 180-minute maxima. The primary later-year comparison uses 2021–2025 observations, a 60-minute duration, and loss strictly greater than 10%. Earlier 2010–2020 work is development evidence.
+The study compares five fixed missingness scores at equal numbers of retained calendars. It uses a fixed Mayâ€“October season and evaluates rolling 30-, 60-, and 180-minute maxima. The primary later-year comparison uses 2021â€“2025 observations, a 60-minute duration, and loss strictly greater than 10%. Earlier 2010â€“2020 work is development evidence.
 
 ## Download and use
 
@@ -16,8 +16,12 @@ The frozen snapshot includes the protocol, analysis plan, code, tests, source UR
 
 The original scientific execution order is in `reproducibility/snapshot/rainfall_paper_v2_20260908T204637Z/final_validation_20260909T024505Z/README.md`. Historical absolute paths are retained in the frozen records. A complete raw-data rerun needs a fresh output directory and explicit path mapping; it has not been demonstrated on a clean machine in manuscript preparation. Presentation rebuilding and verification of saved results are separate from raw-data reproduction.
 
-The reference–template combinations share sources. Their number is not an independent sample size. These materials do not establish statistical equivalence, national outage risk, or the physical cause of gauge failures.
+The referenceâ€“template combinations share sources. Their number is not an independent sample size. These materials do not establish statistical equivalence, national outage risk, or the physical cause of gauge failures.
 
 ## Release and permissions
 
 This is the initial research-materials deposit. No journal acceptance or DOI is claimed. The author has not selected an additional reuse license; existing third-party notices and terms remain applicable. Contact the author about reuse permissions. Raw NOAA data remain available from their official sources.
+
+## Archive maintenance
+
+One internal usage-budget sentence was removed from the public copy of `rainfall_reference_inventory_20260908T193154Z/PROTOCOL_inventory_v1.md`. Scientific instructions, code, observations, selections, and results are unchanged. The release file manifest and download checksums reflect this administrative edit. Historical execution hashes continue to describe the original records.
