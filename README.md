@@ -1,23 +1,38 @@
 # USCRN rainfall screening
 
-Research materials for **Screening incomplete rainfall records for hourly seasonal maxima at equal record retention**, by David Johnson (djohnson@coaps.fsu.edu).
+Code, checksums, derived tables, and figures for **Screening incomplete rainfall records for hourly seasonal maxima at equal record retention**, by David Johnson (djohnson@coaps.fsu.edu).
 
-The study compares five screening rules while keeping the same number of incomplete rainfall records. Observed gaps are applied to complete May-October seasons, and rolling 30-, 60- and 180-minute maxima are compared before and after deletion. The primary comparison uses 2021-2025 records, hourly maxima and underestimation strictly greater than 10%. The 2010-2020 records were used during method development.
+This study tests how different screening rules perform when you keep the same share of incomplete five-minute warm-season rain-gauge records from the U.S. Climate Reference Network (USCRN). All fitted rules and parameters are calibrated on 2010–2020 and evaluated out-of-sample on 2021–2025. Pairing 190 complete May–October seasons with 292 observed gap patterns gives 55,480 combinations at 30, 60, and 180 minutes, with underestimation strictly above 10% as the main error benchmark.
 
-## October 2026 revision
+## December 2026 major revision (R1)
 
-Download [uscrn_revision_20261022.zip](uscrn_revision_20261022.zip) for the revised figures, numerical source tables, independent raw-data calculations, selection-overlap checks and tied-score comparisons. [REVISION_SHA256.csv](REVISION_SHA256.csv) gives the archive checksum.
+Download [uscrn_revision_r1_20261220.zip](uscrn_revision_r1_20261220.zip) for the complete R1 package submitted to *Theoretical and Applied Climatology*. Check its hash in [REVISION_R1_SHA256.csv](REVISION_R1_SHA256.csv) and see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
-Extract the archive into a new directory and follow its README. The reproduction script checks input hashes and recalculates rainfall maxima from the original NOAA files. Raw NOAA observations are downloaded separately; their exact filenames, URLs, byte counts and checksums are included. The package provides complete instructions and checked dependency versions.
+What is inside the R1 zip:
+- Portable Python scripts under `analysis/` that detect extracted archive paths automatically (no manual path edits needed).
+- All 27 CSV and JSON output tables and summaries under `analysis/outputs/`.
+- Vector PDF and 600 DPI PNG copies of Figs. 1–7 and Fig. S1, along with the data tables behind each plot.
+- Both 2010–2020 calibration metadata (`study/calibration_2010_2020/`, `RAW_FILES_2010_2020.csv`) and 2021–2025 validation metadata (`study/`, `RAW_FILES.csv`).
+- Original download and maxima-reproduction scripts under `scripts/`.
 
-## Original analysis
+To rebuild the figures and run the checks from the included CSV and JSON files without downloading raw NOAA observations:
 
-The September 2026 analysis scripts and supporting files remain in [uscrn_frozen_materials_01.zip](uscrn_frozen_materials_01.zip), [uscrn_frozen_materials_02.zip](uscrn_frozen_materials_02.zip) and [figure_reproduction.zip](figure_reproduction.zip). Extract these three archives into the same new directory. [FILES_SHA256.csv](FILES_SHA256.csv) gives their checksums. The extracted `reproducibility/ARCHIVE_FILES.csv` lists the original release files.
+```bash
+python -m pip install -r requirements.txt
+python analysis/build_revision_figures.py
+python analysis/verify_t1_t5_suite.py
+```
 
-For the original figures, install `requirements-manuscript.txt` and run `python scripts/build_figures.py` from that extracted directory. The original raw-data execution instructions are in `reproducibility/snapshot/rainfall_paper_v2_20260908T204637Z/final_validation_20260909T024505Z/README.md`; those scripts use historical paths that need explicit mapping on another computer.
+Raw NOAA USCRN `subhourly01` files are not redistributed here. Grab them directly from [NOAA NCEI](https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01/) using the URLs, byte sizes, and SHA-256 checksums in `RAW_FILES_2010_2020.csv` (save into `raw/2010_2020/`) and `RAW_FILES.csv` (save into `raw/2021_2025/`), then re-run the analysis scripts from scratch.
 
-## Interpretation and permissions
+## Earlier releases
 
-Reference seasons and gap patterns are reused, so the combinations are not independent observations. The experiment tests specified gaps in complete rainfall records; it does not reconstruct missing rainfall at the source station or estimate nationwide outage risk. New comparisons developed after examining the later period are exploratory.
+Earlier packages stay here untouched for reference:
+- **October 2026 submission:** [uscrn_revision_20261022.zip](uscrn_revision_20261022.zip) (checksum in [REVISION_SHA256.csv](REVISION_SHA256.csv)).
+- **September 2026 original analysis:** [uscrn_frozen_materials_01.zip](uscrn_frozen_materials_01.zip), [uscrn_frozen_materials_02.zip](uscrn_frozen_materials_02.zip), and [figure_reproduction.zip](figure_reproduction.zip) (checksums in [FILES_SHA256.csv](FILES_SHA256.csv)). Extract those three zips into the same empty folder.
 
-The author has not assigned a software license. Contact the author about reuse permissions. Existing third-party notices remain applicable, and raw NOAA data remain available from their official sources.
+## Notes and license
+
+Reference seasons and gap patterns are reused across pairs, so individual combinations are not independent draws; uncertainty estimates use a two-way cluster bootstrap over linked-location groups. The experiment tests real missing-data calendars placed onto complete seasons rather than trying to fill missing rainfall at the original site.
+
+All code and documentation added for this repository are shared under the [MIT License](LICENSE). Raw USCRN observations remain public NOAA data and are governed by their original notices.
